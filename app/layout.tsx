@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Script from 'next/script'
 import { ThemeProvider } from '@/components/theme-provider'
-import { EB_Garamond, Inter } from 'next/font/google'
+import { EB_Garamond, Inter, JetBrains_Mono } from 'next/font/google'
 import Header from '@/components/Header/Header'
 import Footer from '@/components/Footer/Footer'
 import { Analytics } from '@vercel/analytics/react'
@@ -24,6 +24,13 @@ const inter = Inter({
   display: 'swap',
 })
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   title: 'tldr.talk',
   description: 'A Bear Brown property.',
@@ -32,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn(ebGaramond.variable, inter.variable)}>
+    <html lang="en" suppressHydrationWarning className={cn(ebGaramond.variable, inter.variable, jetbrainsMono.variable)}>
       <body className={cn('min-h-screen bg-background font-sans antialiased', inter.className)}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <div className="relative flex min-h-screen flex-col">

@@ -3,24 +3,89 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   BEAR BROWN DESIGN SYSTEM — 2026 RELAUNCH
-   Two variable families:
-     --m-*  Legacy manifesto variables (consulting, method pages). Keep in sync.
-     --p-*  Print design system (directory, catalog pages). Cream/warm-ink.
+   TLDR.TALK DESIGN SYSTEM
+   Design authority: /Users/bear/Documents/CoWork/bear-textbooks/brutalist/DESIGN.md
+   Three variable families:
+     --color-*   Northeastern brutalist core tokens (canonical, NEW)
+     --m-*       Legacy manifesto variables (consulting, method pages) — KEEP
+     --p-*       Legacy print design system (catalog pages) — KEEP
 
-   WCAG notes (all ratios measured against their background):
-     --p-ink      #3D3929 on #FAF9F5 → 12.8:1  ✓ AAA
-     --p-ink-soft #6B6047 on #FAF9F5 →  6.1:1  ✓ AA
-     --p-ink-muted #9E8C6C on #FAF9F5 →  3.4:1  ✓ AA large / decorative only for small text
-     --p-blue     #0072B2 on #FAF9F5 →  4.92:1 ✓ AA (meaning-bearing)
-     --p-vermilion #D55E00 on #FAF9F5 → 3.67:1  ✓ AA large (meaning-bearing)
-     --p-terra    #D97757 on #FAF9F5 →  2.96:1  ✗ BELOW 3:1 graphic threshold
-                  DECORATION ONLY — never use alone to convey meaning
+   Core token WCAG notes (light mode, on #FFFFFF canvas):
+     --color-ink       #2a1a0e  → 16.8:1  ✓ AAA
+     --color-red       #C8102E  → 5.74:1  ✓ AA  (brand/interactive only)
+     --color-secondary #545454  → 7.5:1   ✓ AA  (captions, labels)
+     --color-border    #D4D4D4  → hairlines only
+     --color-ochre     #C8860E  → AA large only — decorative only
    ───────────────────────────────────────────────────────────────────────────── */
 
-/* Dark defaults (applies when .dark class is present or as fallback) */
+/* ── Light mode defaults (brand default: white canvas, ink text, NEU red) ── */
 :root {
-  /* ── Print design system — dark defaults ── */
+  /* ════════════════════════════════════════════════════════════════════════
+     DESIGN.MD CORE TOKENS — Northeastern Brutalist System
+     ════════════════════════════════════════════════════════════════════════ */
+
+  /* Six core color tokens */
+  --color-white:     #FFFFFF;   /* canvas — NOT off-white, NOT cream */
+  --color-ink:       #2a1a0e;   /* primary text — 16.8:1 on white */
+  --color-red:       #C8102E;   /* THE one accent: brand, emphasis, interactive */
+  --color-secondary: #545454;   /* captions, axis labels — 7.5:1 */
+  --color-border:    #D4D4D4;   /* hairlines only */
+  --color-ochre:     #C8860E;   /* decorative only — AA large only */
+
+  /* Viz tokens (used by D3 charts) */
+  --viz-1: #C8102E;  --viz-2: #2a1a0e;  --viz-3: #0072B2;  --viz-4: #C8860E;
+  --viz-g1: #787878; --viz-g2: #ADADAD;
+  /* sequential */
+  --viz-seq-lo: #F0EBE3; --viz-seq-hi: #2a1a0e;
+  --viz-seq-red-lo: #FBE7EA; --viz-seq-red-hi: #870A1F;
+  /* diverging */
+  --viz-div-lo: #0072B2; --viz-div-mid: #F0EBE3; --viz-div-hi: #C8860E;
+
+  /* Radii and shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-sm: 0 1px 2px rgb(18 18 18 / 0.06);
+  --shadow-md: 0 6px 20px -6px rgb(18 18 18 / 0.14);
+
+  /* Typography */
+  --font-serif: 'EB Garamond', var(--font-garamond), Georgia, 'Times New Roman', serif;
+  --font-sans:  'Inter', var(--font-inter), system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --font-mono:  var(--font-jetbrains), 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+
+  /* Interactive states */
+  --focus-ring: 2px solid #C8102E;
+  --focus-ring-offset: 2px;
+
+  /* ════════════════════════════════════════════════════════════════════════
+     SHADCN/UI VARIABLES — mapped to DESIGN.MD tokens (light mode)
+     ════════════════════════════════════════════════════════════════════════ */
+  --background: 0 0% 100%;             /* #FFFFFF — white canvas */
+  --foreground: 27 57% 10%;            /* #2a1a0e — ink */
+  --card: 0 0% 100%;
+  --card-foreground: 27 57% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 27 57% 10%;
+  --primary: 350 86% 42%;              /* #C8102E — NEU red */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 33%;              /* #545454 */
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 96%;                  /* #F5F5F5 — light neutral */
+  --muted-foreground: 0 0% 33%;       /* #545454 */
+  --accent: 38 87% 42%;               /* #C8860E — ochre */
+  --accent-foreground: 0 0% 100%;
+  --destructive: 350 65% 37%;         /* #9B1D2B — danger red, distinct from brand red */
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 83%;                 /* #D4D4D4 */
+  --input: 0 0% 83%;
+  --ring: 350 86% 42%;                /* #C8102E */
+  --highlight: 350 86% 42%;
+  --highlight-foreground: 0 0% 100%;
+  --radius: 0.5rem;
+
+  /* ════════════════════════════════════════════════════════════════════════
+     LEGACY — Print design system dark defaults (--p-*)
+     Kept intact; used by existing catalog and consulting page components
+     ════════════════════════════════════════════════════════════════════════ */
   --p-bg:           #1a0a00;
   --p-bg-card:      #2a1200;
   --p-ink:          #F0E6D0;
@@ -32,7 +97,9 @@
   --p-border:       rgba(200, 169, 110, 0.14);
   --p-border-strong: rgba(200, 169, 110, 0.28);
 
-  /* ── Manifesto variables — dark defaults ── */
+  /* ════════════════════════════════════════════════════════════════════════
+     LEGACY — Manifesto variables dark defaults (--m-*)
+     ════════════════════════════════════════════════════════════════════════ */
   --m-bg:             #1a0a00;
   --m-bg-surface:     #2a1200;
   --m-text-primary:   #F0E6D0;   /* bb8 — 15.6:1 on bb1 ✓ AAA */
@@ -42,11 +109,7 @@
   --m-border:         rgba(200, 169, 110, 0.12);
   --m-border-strong:  rgba(200, 169, 110, 0.25);
 
-  /* ── Typography ── */
-  --font-serif: var(--font-garamond), Georgia, 'Times New Roman', serif;
-  --font-sans:  var(--font-inter), system-ui, sans-serif;
-
-  /* ── Bear Brown palette ── */
+  /* ── Bear Brown palette (legacy; used by existing components) ── */
   --bb-1: #1a0a00;
   --bb-2: #8B3A0F;
   --bb-3: #A52A1A;
@@ -55,35 +118,46 @@
   --bb-6: #B8860B;
   --bb-7: #C8A96E;
   --bb-8: #F0E6D0;
-
-  /* ── shadcn/ui variables — light defaults ── */
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 25 100% 11%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 25 100% 11%;
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 25 100% 11%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 68% 42%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 25 100% 11%;
-  --highlight: 0 68% 42%;
-  --highlight-foreground: 210 40% 98%;
-  --radius: 0.5rem;
 }
 
-/* Light mode — cream print (the brand default) */
+/* ── Light mode — white canvas (the brand default) ── */
 .light {
-  /* ── Print design system ── */
+  /* ════════════════════════════════════════════════════════════════════════
+     DESIGN.MD CORE TOKENS — light mode
+     ════════════════════════════════════════════════════════════════════════ */
+  --color-white:     #FFFFFF;
+  --color-ink:       #2a1a0e;
+  --color-red:       #C8102E;
+  --color-secondary: #545454;
+  --color-border:    #D4D4D4;
+  --color-ochre:     #C8860E;
+
+  /* ════════════════════════════════════════════════════════════════════════
+     SHADCN/UI VARIABLES — light mode
+     ════════════════════════════════════════════════════════════════════════ */
+  --background: 0 0% 100%;
+  --foreground: 27 57% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 27 57% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 27 57% 10%;
+  --primary: 350 86% 42%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 33%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 33%;
+  --accent: 38 87% 42%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 350 65% 37%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 83%;
+  --input: 0 0% 83%;
+  --ring: 350 86% 42%;
+  --highlight: 350 86% 42%;
+  --highlight-foreground: 0 0% 100%;
+
+  /* ── Legacy print system — light mode ── */
   --p-bg:           #FAF9F5;   /* cream page */
   --p-bg-card:      #F3EBDD;   /* warm card surface */
   --p-ink:          #3D3929;   /* warm ink — 12.8:1 ✓ AAA */
@@ -95,75 +169,99 @@
   --p-border:       rgba(61, 57, 41, 0.12);
   --p-border-strong: rgba(61, 57, 41, 0.24);
 
-  /* ── Manifesto variables ── */
-  --m-bg:             #FAF9F5;   /* cream (was white) */
-  --m-bg-surface:     #F3EBDD;   /* warm cream surface */
+  /* ── Legacy manifesto variables — light mode ── */
+  --m-bg:             #FAF9F5;
+  --m-bg-surface:     #F3EBDD;
   --m-text-primary:   #3D3929;   /* warm ink — 12.8:1 ✓ AAA */
   --m-text-secondary: #6B6047;   /* — 6.1:1 ✓ AA */
   --m-text-tertiary:  #9E8C6C;   /* muted — use on large text only */
   --m-accent:         #8B3A0F;   /* bb2 burnt orange — 7.4:1 ✓ AAA */
   --m-border:         rgba(61, 57, 41, 0.10);
   --m-border-strong:  rgba(61, 57, 41, 0.22);
+}
 
-  /* ── shadcn/ui variables ── */
-  --background: 45 33% 98%;   /* #FAF9F5 approx */
-  --foreground: 37 24% 20%;   /* #3D3929 approx */
-  --card: 38 41% 96%;
-  --card-foreground: 37 24% 20%;
-  --popover: 45 33% 98%;
-  --popover-foreground: 37 24% 20%;
-  --primary: 25 100% 11%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 38 41% 91%;
-  --secondary-foreground: 37 24% 20%;
-  --muted: 38 41% 91%;
-  --muted-foreground: 37 18% 44%;
-  --accent: 25 100% 11%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 68% 42%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 38 30% 84%;
-  --input: 38 30% 84%;
-  --ring: 25 100% 11%;
-  --highlight: 0 68% 42%;
-  --highlight-foreground: 210 40% 98%;
+/* ── Dark mode (prefers-color-scheme) ── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-white:     #111111;
+    --color-ink:       #F0EBE3;
+    --color-red:       #E8243A;
+    --color-secondary: #A0978C;
+    --color-border:    #2E2E2E;
+    --color-ochre:     #D49A30;
+
+    /* Viz dark overrides */
+    --viz-1: #E8243A;  --viz-2: #F0EBE3;
+    --viz-g1: #A0978C; --viz-g2: #6B6057;
+    --viz-seq-lo: #1E1E1E; --viz-seq-hi: #F0EBE3;
+
+    --background: 0 0% 7%;              /* #111111 */
+    --foreground: 30 22% 93%;           /* #F0EBE3 */
+    --card: 0 0% 7%;
+    --card-foreground: 30 22% 93%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 30 22% 93%;
+    --primary: 350 80% 53%;             /* #E8243A */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 8% 63%;             /* #A0978C */
+    --secondary-foreground: 0 0% 7%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 30 8% 63%;
+    --accent: 38 63% 50%;               /* #D49A30 */
+    --accent-foreground: 0 0% 7%;
+    --destructive: 350 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 18%;                 /* #2E2E2E */
+    --input: 0 0% 18%;
+    --ring: 350 80% 53%;
+    --highlight: 350 80% 53%;
+    --highlight-foreground: 0 0% 100%;
+  }
 }
 
 /* Explicit dark class overrides for shadcn components */
 @layer base {
   :root {
-    /* semantic aliases */
-    --color-text:        var(--bb-1);
-    --color-accent:      var(--bb-2);
-    --color-danger:      var(--bb-3);
-    --color-highlight:   var(--bb-4);
-    --color-secondary:   var(--bb-5);
-    --color-muted:       var(--bb-6);
-    --color-border:      var(--bb-7);
-    --color-background:  var(--bb-8);
+    /* semantic aliases — DESIGN.MD core system */
+    --color-text:        var(--color-ink);
+    --color-danger:      #9B1D2B;
   }
+
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 25 70% 30%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 25 70% 30%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 68% 52%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 25 70% 30%;
-    --highlight: 0 68% 52%;
-    --highlight-foreground: 210 40% 98%;
+    /* DESIGN.MD dark tokens */
+    --color-white:     #111111;
+    --color-ink:       #F0EBE3;
+    --color-red:       #E8243A;
+    --color-secondary: #A0978C;
+    --color-border:    #2E2E2E;
+    --color-ochre:     #D49A30;
+
+    /* Viz dark overrides */
+    --viz-1: #E8243A;  --viz-2: #F0EBE3;
+    --viz-g1: #A0978C; --viz-g2: #6B6057;
+    --viz-seq-lo: #1E1E1E; --viz-seq-hi: #F0EBE3;
+
+    --background: 0 0% 7%;
+    --foreground: 30 22% 93%;
+    --card: 0 0% 7%;
+    --card-foreground: 30 22% 93%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 30 22% 93%;
+    --primary: 350 80% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 8% 63%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 30 8% 63%;
+    --accent: 38 63% 50%;
+    --accent-foreground: 0 0% 7%;
+    --destructive: 350 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 350 80% 53%;
+    --highlight: 350 80% 53%;
+    --highlight-foreground: 0 0% 100%;
 
     /* Print system overrides for dark mode */
     --p-bg:           #1a0a00;
@@ -177,6 +275,7 @@
     --p-border:       rgba(200, 169, 110, 0.14);
     --p-border-strong: rgba(200, 169, 110, 0.28);
   }
+
   * {
     @apply border-border;
   }
@@ -188,6 +287,12 @@
   }
   ::-moz-selection {
     @apply bg-highlight text-highlight-foreground;
+  }
+
+  /* Focus ring — DESIGN.MD spec */
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
   }
 }
 
@@ -209,7 +314,7 @@
 
 /* ── Copy button flash ── */
 @keyframes flash-copied {
-  0%   { background: var(--p-terra); color: #fff; }
+  0%   { background: var(--color-red); color: #fff; }
   100% { background: transparent; }
 }
 .copy-flash {
