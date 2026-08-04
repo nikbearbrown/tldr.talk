@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy - Bear Brown LLC',
-  description: 'Privacy policy for Bear Brown LLC, AI consulting services, and bearbrown.co',
+  title: 'Privacy Policy - tldr.talk',
+  description: 'Privacy policy for tldr.talk, operated by Bear Brown LLC.',
 }
 
 export default function PrivacyPolicyPage() {
@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
           <section className="mb-8">
             <h2 className="text-2xl font-semibold mb-4">Introduction</h2>
             <p>
-              Welcome to <strong>bearbrown.co</strong>, operated by <strong>Bear Brown LLC</strong> (Nik Bear Brown, Sole Member),
+              Welcome to <strong>tldr.talk</strong>, operated by <strong>Bear Brown LLC</strong> (Nik Bear Brown, Sole Member),
               a Wyoming limited liability company providing AI consulting services. We are committed to protecting your
               personal information and your right to privacy. If you have any questions or concerns about this privacy
               policy or our practices with regard to your personal information, please contact us at{' '}

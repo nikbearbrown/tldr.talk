@@ -25,8 +25,9 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Bear Brown',
-  description: 'Educator, artist, musician, and AI innovator dedicated to advancing artificial intelligence for social good.',
+  title: 'tldr.talk',
+  description: 'A Bear Brown property.',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://tldr.talk'),
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

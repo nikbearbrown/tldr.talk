@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy - Bear Brown LLC',
-  description: 'Cookie policy for Bear Brown LLC and bearbrown.co',
+  title: 'Cookie Policy - tldr.talk',
+  description: 'Cookie policy for tldr.talk, operated by Bear Brown LLC.',
 }
 
 export default function CookiePolicyPage() {
@@ -22,7 +22,7 @@ export default function CookiePolicyPage() {
               Cookies are small text files that are placed on your computer or mobile device when you visit a website.
               They are widely used to make websites work more efficiently and to provide information to website owners.
               This Cookie Policy explains how <strong>Bear Brown LLC</strong> uses cookies and similar technologies on{' '}
-              <strong>bearbrown.co</strong>.
+              <strong>tldr.talk</strong>.
             </p>
             <ul className="list-none pl-0 mt-4 space-y-1 text-base">
               <li><strong>Company:</strong> Bear Brown LLC (Nik Bear Brown, Sole Member)</li>

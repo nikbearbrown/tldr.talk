@@ -1,89 +1,34 @@
-# Nik Bear Brown Website
+# tldr.talk
 
-## Prerequisites
+A Bear Brown property. Team-owned; diverges from bearbrown.co from this commit forward.
 
-Before you begin, ensure you have the following installed on your system:
+## What this site is
 
-### Required Software
-- **Node.js and npm**
-  - Download from [Node.js official website](https://nodejs.org/)
-  - Choose the LTS (Long Term Support) version
-  - The installer includes both Node.js and npm
+[Team fills this in]
 
-- **Git** (for version control)
-  - Download from [Git's official website](https://git-scm.com/downloads)
-
-### System Requirements
-- Operating System: Windows, macOS, or Linux
-- RAM: At least 4GB recommended
-- Disk Space: At least 1GB free space
-- Internet connection for downloading packages
-
-### Installation by Operating System
-
-#### Windows
-1. Download and run the Node.js installer from [Node.js website](https://nodejs.org/)
-2. Download and run the Git installer from [Git website](https://git-scm.com/downloads)
-3. Restart your computer after installation
-
-#### macOS
-```bash
-# Using Homebrew
-brew install node
-brew install git
-```
-
-#### Linux (Ubuntu/Debian)
-```bash
-sudo apt update
-sudo apt install nodejs npm
-sudo apt install git
-```
-
-### Verifying Installation
-After installation, verify that everything is set up correctly:
-```bash
-node --version
-npm --version
-git --version
-```
-
-## Getting Started
-
-First, install dependencies:
+## Running locally
 
 ```bash
-npm install --legacy-peer-deps
-```
-
-then, run the development server:
-
-```bash
+npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No environment variables are required to run or build. With an empty `.env`, the site starts with empty catalog/blog/video lists and gracefully-degraded DB-backed pages.
 
-### Troubleshooting
+See `.env.example` for the full variable list and setup instructions when you are ready to connect a real database and blob store.
 
-If you encounter any issues during installation:
+## Design authority
 
-1. **npm install fails**
-   - Clear npm cache: `npm cache clean --force`
-   - Try using `--legacy-peer-deps` flag if there are dependency conflicts
-   - Ensure you're using a compatible Node.js version
+Typography, color, and visual system: `/Users/bear/Documents/CoWork/bear-textbooks/brutalist/DESIGN.md`
 
-2. **Permission errors**
-   - Windows: Run terminal as administrator
-   - Mac/Linux: Use `sudo` for system-wide installations
+Token reference: `--color-white #FFFFFF` · `--color-ink #2a1a0e` · `--color-red #C8102E` · `--color-secondary #545454` · `--color-border #D4D4D4` · `--color-ochre #C8860E`
 
-3. **Network issues**
-   - Check your internet connection
-   - If behind a proxy, configure npm accordingly
-   - Try using a different npm registry: `npm config set registry https://registry.npmjs.org/`
+## No remote configured
 
-## Deploy on Vercel
+This repo has no origin. Do NOT add the old bearbrown_co remote — that remote auto-deploys to the live bearbrown.co site. Create a new GitHub repo when the team is ready.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Pending (team decides)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Replace `bear@bearbrown.co` in /privacy, /terms-of-service, /consulting with a tldr.talk contact address
+- Update `/privacy` and `/terms-of-service` company details as needed
+- Set `NEXT_PUBLIC_SITE_URL=https://tldr.talk` once DNS is configured

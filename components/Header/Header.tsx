@@ -67,7 +67,7 @@ export default function Header() {
               textDecoration: 'none',
             }}
           >
-            Bear Brown
+            tldr.talk
           </Link>
 
           {/* Primary nav */}

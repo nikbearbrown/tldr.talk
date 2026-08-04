@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service - Bear Brown LLC',
-  description: 'Terms of Service for Bear Brown LLC, AI consulting services, and bearbrown.co',
+  title: 'Terms of Service - tldr.talk',
+  description: 'Terms of Service for tldr.talk, operated by Bear Brown LLC.',
 }
 
 export default function TermsOfServicePage() {
@@ -19,7 +19,7 @@ export default function TermsOfServicePage() {
           <section className="mb-8">
             <h2 className="text-2xl font-semibold mb-4">1. Introduction</h2>
             <p>
-              Welcome to <strong>bearbrown.co</strong>. By accessing or using this website, you agree to be bound by
+              Welcome to <strong>tldr.talk</strong>. By accessing or using this website, you agree to be bound by
               these Terms of Service (&ldquo;Terms&rdquo;). If you do not agree to these Terms, please do not use
               our website.
             </p>
@@ -37,7 +37,7 @@ export default function TermsOfServicePage() {
             <h2 className="text-2xl font-semibold mb-4">2. Website Purpose</h2>
             <p>
               Bear Brown LLC provides AI consulting services, educational content, newsletter publications, and related
-              resources. The bearbrown.co website serves as an informational resource, newsletter archive, tool directory,
+              resources. The tldr.talk website serves as an informational resource, newsletter archive, tool directory,
               and professional contact point. Content on this website is intended to provide general information about our
               organization, services, and activities, and does not constitute professional advice.
             </p>
