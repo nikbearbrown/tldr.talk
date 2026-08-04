@@ -23,9 +23,11 @@ Typography, color, and visual system: `/Users/bear/Documents/CoWork/bear-textboo
 
 Token reference: `--color-white #FFFFFF` · `--color-ink #2a1a0e` · `--color-red #C8102E` · `--color-secondary #545454` · `--color-border #D4D4D4` · `--color-ochre #C8860E`
 
-## No remote configured
+## Repo
 
-This repo has no origin. Do NOT add the old bearbrown_co remote — that remote auto-deploys to the live bearbrown.co site. Create a new GitHub repo when the team is ready.
+`https://github.com/nikbearbrown/tldr.talk`
+
+Do NOT add `nikbearbrown/bearbrown_co` as a remote — that auto-deploys to the live bearbrown.co site.
 
 ## Pending (team decides)
 

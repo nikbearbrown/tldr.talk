@@ -6,9 +6,11 @@
 
 [Team fills this in — update this section once the site's purpose is defined]
 
-## No remote — no auto-deploy
+## Repo
 
-This repo has **no git remote**. Do NOT add `nikbearbrown/bearbrown_co` or any bearbrown.co remote — that remote auto-deploys to the live production bearbrown.co site. When the team creates a new repository, push there. Update this file.
+`github.com/nikbearbrown/tldr.talk` — this is the repo for this site.
+
+Do NOT add `nikbearbrown/bearbrown_co` as a remote — that auto-deploys to the live bearbrown.co site.
 
 ## The no-production-env rule
 
